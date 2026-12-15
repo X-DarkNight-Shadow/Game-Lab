@@ -33,11 +33,28 @@ hr{
     animation-direction: alternate;
     animation-timing-function: ease-in-out;
     overflow: auto;
+    scrollbar-color: rgb(30, 30, 30) rgb(0, 0, 0);
+    scrollbar-width: thin;
 }
 
 @keyframes Flash {
     from {box-shadow: 0px 0px 20px lightblue;}
     to {box-shadow: 0px 0px 0px lightblue;}
+}
+
+.Game-Container .Search-bar{
+    height: 50px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+.Game-Container .Search-bar input{
+    background-color: rgb(42, 42, 42);
+    color: white;
+    border: none;
+    width: 90%;
+    height: 25px;
+    border-radius: 100px;
 }
 
 .Game-Container .Game {
@@ -82,4 +99,12 @@ hr{
 
 a {
     text-decoration: none;
+}
+
+a.hidden:not(.see){
+    display: none;
+}
+
+a.hide:not(.show){
+    display: none;
 }
