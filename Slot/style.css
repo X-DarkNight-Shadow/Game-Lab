@@ -122,4 +122,13 @@ body{
     background-repeat: no-repeat;
     border-radius: 50px;
     border: 2px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.Slot-Main .Slot-Stats .Slot-Stats-Form .space{
+    height: 180px;
+    width: 800px;
+    color: white;
 }

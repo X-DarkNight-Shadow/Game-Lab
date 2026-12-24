@@ -1,3 +1,17 @@
+/*
+    1. Invincible, Fearless, Sensual, Mysterious, Enchanting, Vigorous, Diligent, Overwhelming, Gorgeous, Passionate, Terrifying, Beautiful, Powerful Grey Prince Zote
+    2. Void entity
+    3. The Knight
+    4. Radiance
+    5. The Pale King
+    6. The White Lady
+    7. Nightmare King Grimm
+    8. Hornet
+    9. Sly
+    10. Shadow
+    11. Cornifer
+*/
+
 const pullButton = document.getElementById("Pull");
 const container = pullButton.parentElement;
 const Slots = {
@@ -5,6 +19,22 @@ const Slots = {
     Slot2: document.getElementById("Slot2"),
     Slot3: document.getElementById("Slot3")
 }
+const konto = document.getElementById("Balance");
+const Values = {
+    "Cornifer.png": 0.1,
+    "Shadow.png": 0.5,
+    "Sly.png": 1,
+    "Hornet.png": 1.5,
+    "Grim.png": 2.5,
+    "Queen.png": 4,
+    "King.png": 8,
+    "Radiance.png": 15,
+    "Knight.png": 25,
+    "Void-entity.png": 38,
+    "Zote.png": 60,
+}
+
+let Money = 100;
 
 let Slot_URL = ["Cornifer.png","Grim.png","Hornet.png","King.png","Knight.png","Queen.png","Radiance.png","Shadow.png","Sly.png","Void-entity.png","Zote.png"];
 
@@ -45,7 +75,9 @@ function ReturnPullPosition(){
 
 function Roll(){
     if (Rolling) return;
+    if (Money <= 0) return;
     Rolling = true;
+    Money -= 1;
 
     const slots = [Slots.Slot1, Slots.Slot2, Slots.Slot3];
     let delay = 0;
@@ -65,3 +97,10 @@ function Roll(){
         Rolling = false;
     }, delay);
 }
+
+function Visual_Update(){
+    requestAnimationFrame(Visual_Update);
+    konto.textContent = String("Balance:  " + Money);
+}
+
+Visual_Update();
