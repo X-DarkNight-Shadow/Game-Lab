@@ -15,12 +15,15 @@
 const Pull_display = document.getElementById("Pulls");
 const pullButton = document.getElementById("Pull");
 const container = pullButton.parentElement;
+
 const Slots = {
     Slot1: document.getElementById("Slot1"),
     Slot2: document.getElementById("Slot2"),
     Slot3: document.getElementById("Slot3")
 }
+
 const konto = document.getElementById("Balance");
+
 const Values = {
     "Cornifer.png": 0.01,
     "Shadow.png": 0.05,
@@ -34,6 +37,7 @@ const Values = {
     "Void-entity.png": 3.8,
     "Zote.png": 6,
 }
+
 
 let Money = 100;
 
@@ -74,8 +78,11 @@ pullButton.addEventListener("pointercancel", () => ReturnPullPosition());
 
 function ReturnPullPosition(){
     dragging = false;
+    pullButton.style.transition = "3s";
     pullButton.style.top = "0px";
-    pullButton.style.transition = "0.5s";
+    setTimeout(() => {
+        pullButton.style.transition = "0.2s";
+    }, 3000);
 }
 
 function Roll(){
