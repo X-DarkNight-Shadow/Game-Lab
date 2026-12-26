@@ -52,6 +52,13 @@ body{
     margin-right: 10px;
     background-color: black;
     border-radius: 20px;
+    transition: 0.5s;
+}
+
+.Slot-Main .Slots .Slot-Form .Slot:hover{
+    transform: 
+        translateY(-10px)
+        scale(1.03);
 }
 
 .Slot-Main .Slots .Slot-Form .Slot img{
@@ -131,4 +138,29 @@ body{
     height: 180px;
     width: 800px;
     color: white;
+}
+
+
+
+
+
+#Back {
+    position: fixed;
+    bottom: 8px;
+}
+
+#Back button {
+    width: 100px;
+    height: 28px;
+    padding: 0;
+    font-size: 15px;
+    color: lightblue;
+    background: #3a3a3a;
+    border-radius: 6px;
+    text-shadow: 0 0 5px lightblue;
+}
+
+#Back button:hover {
+    background: lightblue;
+    color: black;
 }

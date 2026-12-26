@@ -12,6 +12,7 @@
     11. Cornifer
 */
 
+const Pull_display = document.getElementById("Pulls");
 const pullButton = document.getElementById("Pull");
 const container = pullButton.parentElement;
 const Slots = {
@@ -21,17 +22,17 @@ const Slots = {
 }
 const konto = document.getElementById("Balance");
 const Values = {
-    "Cornifer.png": 0.1,
-    "Shadow.png": 0.5,
-    "Sly.png": 1,
-    "Hornet.png": 1.5,
-    "Grim.png": 2.5,
-    "Queen.png": 4,
-    "King.png": 8,
-    "Radiance.png": 15,
-    "Knight.png": 25,
-    "Void-entity.png": 38,
-    "Zote.png": 60,
+    "Cornifer.png": 0.01,
+    "Shadow.png": 0.05,
+    "Sly.png": 0.1,
+    "Hornet.png": 0.15,
+    "Grim.png": 0.25,
+    "Queen.png": 0.4,
+    "King.png": 0.8,
+    "Radiance.png": 1.5,
+    "Knight.png": 2.5,
+    "Void-entity.png": 3.8,
+    "Zote.png": 6,
 }
 
 let Money = 100;
@@ -41,6 +42,10 @@ let Slot_URL = ["Cornifer.png","Grim.png","Hornet.png","King.png","Knight.png","
 let dragging = false;
 let offsetY = 0;
 let Rolling = false;
+
+let Pulls = 0;
+
+let pulled = [];
 
 pullButton.addEventListener("pointerdown", (event) => {
     dragging = true;
@@ -76,8 +81,12 @@ function ReturnPullPosition(){
 function Roll(){
     if (Rolling) return;
     if (Money <= 0) return;
+
     Rolling = true;
-    Money -= 1;
+    Money -= 10;
+    pulled = [];
+
+    Pulls++;
 
     const slots = [Slots.Slot1, Slots.Slot2, Slots.Slot3];
     let delay = 0;
@@ -87,6 +96,7 @@ function Roll(){
             setTimeout(() => {
                 const zufall = Math.floor(Math.random() * Slot_URL.length);
                 slot.src = "Slots/" + Slot_URL[zufall];
+                if (i == 8) pulled.push(Slot_URL[zufall]);
             }, delay);
             delay += 100;
         }
@@ -95,12 +105,28 @@ function Roll(){
     setTimeout(() => {
         ReturnPullPosition();
         Rolling = false;
+
+        for (const url of Slot_URL){
+            Money += Values[url] * (Count(pulled, url) * 2);
+        }
+        
     }, delay);
+}
+
+function Count(array, target){
+    let count = 0;
+
+    for (const object of array){
+        if (object == target) count++;
+    }
+
+    return count;
 }
 
 function Visual_Update(){
     requestAnimationFrame(Visual_Update);
-    konto.textContent = String("Balance:  " + Money);
+    konto.textContent = String("Balance:  " + (Math.round(Money * 100)) / 100);
+    Pull_display.textContent = String("Pulls: " + Pulls);
 }
 
 Visual_Update();
